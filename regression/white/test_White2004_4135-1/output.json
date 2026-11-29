@@ -13,7 +13,7 @@
         "name": "Time (h)",
         "label": "Time",
         "unit": "h",
-        "unitURI": "https://qudt.org/vocab/unit/HR",
+        "unitURI": "http://qudt.org/vocab/unit/HR",
         "catalogVariable": "sciantix-variable:history_variable:time"
       },
       {
@@ -21,7 +21,7 @@
         "name": "Temperature (K)",
         "label": "Temperature",
         "unit": "K",
-        "unitURI": "https://qudt.org/vocab/unit/K",
+        "unitURI": "http://qudt.org/vocab/unit/K",
         "catalogVariable": "sciantix-variable:history_variable:temperature"
       },
       {
@@ -37,7 +37,7 @@
         "name": "Hydrostatic stress (MPa)",
         "label": "Hydrostatic stress",
         "unit": "MPa",
-        "unitURI": "https://qudt.org/vocab/unit/MegaPA",
+        "unitURI": "http://qudt.org/vocab/unit/MegaPA",
         "catalogVariable": "sciantix-variable:history_variable:hydrostatic-stress"
       },
       {
@@ -45,7 +45,7 @@
         "name": "Grain radius (m)",
         "label": "Grain radius",
         "unit": "m",
-        "unitURI": "https://qudt.org/vocab/unit/M",
+        "unitURI": "http://qudt.org/vocab/unit/M",
         "catalogVariable": "sciantix-variable:state_variable:grain-radius"
       },
       {
@@ -149,7 +149,7 @@
         "name": "Fission gas release (/)",
         "label": "Fission gas release",
         "unit": "/",
-        "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+        "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
         "catalogVariable": "sciantix-variable:state_variable:fission-gas-release"
       },
       {
@@ -165,7 +165,7 @@
         "name": "Intragranular bubble radius (m)",
         "label": "Intragranular bubble radius",
         "unit": "m",
-        "unitURI": "https://qudt.org/vocab/unit/M",
+        "unitURI": "http://qudt.org/vocab/unit/M",
         "catalogVariable": "sciantix-variable:state_variable:intragranular-bubble-radius"
       },
       {
@@ -173,7 +173,7 @@
         "name": "Intragranular gas bubble swelling (/)",
         "label": "Intragranular gas bubble swelling",
         "unit": "/",
-        "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+        "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
         "catalogVariable": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
       },
       {
@@ -205,7 +205,7 @@
         "name": "Intergranular bubble radius (m)",
         "label": "Intergranular bubble radius",
         "unit": "m",
-        "unitURI": "https://qudt.org/vocab/unit/M",
+        "unitURI": "http://qudt.org/vocab/unit/M",
         "catalogVariable": "sciantix-variable:state_variable:intergranular-bubble-radius"
       },
       {
@@ -213,7 +213,7 @@
         "name": "Intergranular bubble area (m2)",
         "label": "Intergranular bubble area",
         "unit": "m2",
-        "unitURI": "https://qudt.org/vocab/unit/M2",
+        "unitURI": "http://qudt.org/vocab/unit/M2",
         "catalogVariable": "sciantix-variable:state_variable:intergranular-bubble-area"
       },
       {
@@ -221,7 +221,7 @@
         "name": "Intergranular bubble volume (m3)",
         "label": "Intergranular bubble volume",
         "unit": "m3",
-        "unitURI": "https://qudt.org/vocab/unit/M3",
+        "unitURI": "http://qudt.org/vocab/unit/M3",
         "catalogVariable": "sciantix-variable:state_variable:intergranular-bubble-volume"
       },
       {
@@ -229,7 +229,7 @@
         "name": "Intergranular fractional coverage (/)",
         "label": "Intergranular fractional coverage",
         "unit": "/",
-        "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+        "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
         "catalogVariable": "sciantix-variable:state_variable:intergranular-fractional-coverage"
       },
       {
@@ -237,7 +237,7 @@
         "name": "Intergranular saturation fractional coverage (/)",
         "label": "Intergranular saturation fractional coverage",
         "unit": "/",
-        "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+        "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
         "catalogVariable": "sciantix-variable:state_variable:intergranular-saturation-fractional-coverage"
       },
       {
@@ -245,7 +245,7 @@
         "name": "Intergranular gas swelling (/)",
         "label": "Intergranular gas swelling",
         "unit": "/",
-        "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+        "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
         "catalogVariable": "sciantix-variable:state_variable:intergranular-gas-swelling"
       },
       {
@@ -253,7 +253,7 @@
         "name": "Intergranular fractional intactness (/)",
         "label": "Intergranular fractional intactness",
         "unit": "/",
-        "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+        "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
         "catalogVariable": "sciantix-variable:state_variable:intergranular-fractional-intactness"
       },
       {

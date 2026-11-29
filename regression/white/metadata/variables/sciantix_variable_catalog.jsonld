@@ -5,7 +5,8 @@
     "nmkos": "https://w3id.org/nm-kos/terms#",
     "model": "https://w3id.org/nm-kos/sciantix/model#",
     "prov": "http://www.w3.org/ns/prov#",
-    "qudt": "https://qudt.org/schema/qudt/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "sciantix-variable": "https://w3id.org/nm-kos/sciantix/variable#",
     "schema": "https://schema.org/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "sosa": "http://www.w3.org/ns/sosa/",
@@ -22,8 +23,11 @@
     "variable": "ssn:hasProperty",
     "category": "dcterms:type",
     "name": "schema:name",
-    "label": "skos:prefLabel",
-    "unit": "qudt:unit",
+    "label": {
+      "@id": "skos:prefLabel",
+      "@language": "en"
+    },
+    "unit": "schema:unitText",
     "unitURI": {
       "@id": "qudt:unit",
       "@type": "@id"
@@ -59,7 +63,7 @@
       "name": "iGrainGrowth",
       "label": "iGrainGrowth",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -78,7 +82,7 @@
       "name": "iFissionGasDiffusivity",
       "label": "iFissionGasDiffusivity",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -97,7 +101,7 @@
       "name": "iDiffusionSolver",
       "label": "iDiffusionSolver",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -116,7 +120,7 @@
       "name": "iIntraGranularBubbleBehavior",
       "label": "iIntraGranularBubbleBehavior",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -135,7 +139,7 @@
       "name": "iResolutionRate",
       "label": "iResolutionRate",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -154,7 +158,7 @@
       "name": "iTrappingRate",
       "label": "iTrappingRate",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -173,7 +177,7 @@
       "name": "iNucleationRate",
       "label": "iNucleationRate",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -192,7 +196,7 @@
       "name": "iOutput",
       "label": "iOutput",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -208,7 +212,7 @@
       "name": "iGrainBoundaryVacancyDiffusivity",
       "label": "iGrainBoundaryVacancyDiffusivity",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -227,7 +231,7 @@
       "name": "iGrainBoundaryBehaviour",
       "label": "iGrainBoundaryBehaviour",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -246,7 +250,7 @@
       "name": "iGrainBoundaryMicroCracking",
       "label": "iGrainBoundaryMicroCracking",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -265,7 +269,7 @@
       "name": "iFuelMatrix",
       "label": "iFuelMatrix",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -281,7 +285,7 @@
       "name": "iGrainBoundaryVenting",
       "label": "iGrainBoundaryVenting",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -300,7 +304,7 @@
       "name": "iRadioactiveFissionGas",
       "label": "iRadioactiveFissionGas",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -316,7 +320,7 @@
       "name": "iHelium",
       "label": "iHelium",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -332,7 +336,7 @@
       "name": "iHeDiffusivity",
       "label": "iHeDiffusivity",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -348,7 +352,7 @@
       "name": "iGrainBoundarySweeping",
       "label": "iGrainBoundarySweeping",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -364,7 +368,7 @@
       "name": "iHighBurnupStructureFormation",
       "label": "iHighBurnupStructureFormation",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -380,7 +384,7 @@
       "name": "iHighBurnupStructurePorosity",
       "label": "iHighBurnupStructurePorosity",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -396,7 +400,7 @@
       "name": "iHeliumProductionRate",
       "label": "iHeliumProductionRate",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -412,7 +416,7 @@
       "name": "iStoichiometryDeviation",
       "label": "iStoichiometryDeviation",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -428,7 +432,7 @@
       "name": "iBubbleDiffusivity",
       "label": "iBubbleDiffusivity",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -444,7 +448,7 @@
       "name": "iChromiumSolubility",
       "label": "iChromiumSolubility",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -460,7 +464,7 @@
       "name": "iDensification",
       "label": "iDensification",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -479,7 +483,7 @@
       "name": "iReleaseMode",
       "label": "iReleaseMode",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getInputVariableNames",
@@ -506,7 +510,7 @@
       "sourceFunction": "initializeHistoryVariable",
       "sourceArrayIndex": 0,
       "outputFlagExpression": "1",
-      "unitURI": "https://qudt.org/vocab/unit/HR",
+      "unitURI": "http://qudt.org/vocab/unit/HR",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_history",
@@ -532,7 +536,7 @@
       "sourceFunction": "initializeHistoryVariable",
       "sourceArrayIndex": 1,
       "outputFlagExpression": "0",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_history",
@@ -558,7 +562,7 @@
       "sourceFunction": "initializeHistoryVariable",
       "sourceArrayIndex": 2,
       "outputFlagExpression": "1",
-      "unitURI": "https://qudt.org/vocab/unit/K",
+      "unitURI": "http://qudt.org/vocab/unit/K",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_history",
@@ -618,7 +622,7 @@
       "sourceFunction": "initializeHistoryVariable",
       "sourceArrayIndex": 4,
       "outputFlagExpression": "1",
-      "unitURI": "https://qudt.org/vocab/unit/MegaPA",
+      "unitURI": "http://qudt.org/vocab/unit/MegaPA",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_history",
@@ -648,7 +652,7 @@
       "sourceFunction": "initializeHistoryVariable",
       "sourceArrayIndex": 5,
       "outputFlagExpression": "toOutput",
-      "unitURI": "https://qudt.org/vocab/unit/ATM",
+      "unitURI": "http://qudt.org/vocab/unit/ATM",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_history",
@@ -678,7 +682,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 0,
       "outputFlagExpression": "1",
-      "unitURI": "https://qudt.org/vocab/unit/M",
+      "unitURI": "http://qudt.org/vocab/unit/M",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -1161,7 +1165,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 17,
       "outputFlagExpression": "1",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "references": [
         "model:intergranular-bubble-behavior"
       ]
@@ -1386,7 +1390,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 25,
       "outputFlagExpression": "toOutputHelium",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "references": [
         "model:intergranular-bubble-behavior"
       ]
@@ -1636,7 +1640,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 34,
       "outputFlagExpression": "toOutputRadioactiveFG",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "references": [
         "model:intergranular-bubble-behavior"
       ]
@@ -1863,7 +1867,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 42,
       "outputFlagExpression": "toOutputRadioactiveFG",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "references": [
         "model:intergranular-bubble-behavior"
       ]
@@ -1915,7 +1919,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 44,
       "outputFlagExpression": "1",
-      "unitURI": "https://qudt.org/vocab/unit/M",
+      "unitURI": "http://qudt.org/vocab/unit/M",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -1944,7 +1948,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 45,
       "outputFlagExpression": "0",
-      "unitURI": "https://qudt.org/vocab/unit/M3",
+      "unitURI": "http://qudt.org/vocab/unit/M3",
       "references": [
         "model:intragranular-bubble-behaviour"
       ]
@@ -2082,7 +2086,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 50,
       "outputFlagExpression": "1",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2111,7 +2115,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 51,
       "outputFlagExpression": "toOutputHighBurnupStructure",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2308,7 +2312,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 58,
       "outputFlagExpression": "0",
-      "unitURI": "https://qudt.org/vocab/unit/MegaPA",
+      "unitURI": "http://qudt.org/vocab/unit/MegaPA",
       "references": [
         "model:intergranular-bubble-behavior"
       ]
@@ -2331,7 +2335,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 59,
       "outputFlagExpression": "0",
-      "unitURI": "https://qudt.org/vocab/unit/MegaPA"
+      "unitURI": "http://qudt.org/vocab/unit/MegaPA"
     },
     {
       "@id": "sciantix-variable:state_variable:intergranular-bubble-radius",
@@ -2351,7 +2355,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 60,
       "outputFlagExpression": "toOutputGrainBoundary",
-      "unitURI": "https://qudt.org/vocab/unit/M",
+      "unitURI": "http://qudt.org/vocab/unit/M",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2381,7 +2385,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 61,
       "outputFlagExpression": "toOutputGrainBoundary",
-      "unitURI": "https://qudt.org/vocab/unit/M2",
+      "unitURI": "http://qudt.org/vocab/unit/M2",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2411,7 +2415,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 62,
       "outputFlagExpression": "toOutputGrainBoundary",
-      "unitURI": "https://qudt.org/vocab/unit/M3",
+      "unitURI": "http://qudt.org/vocab/unit/M3",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2441,7 +2445,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 63,
       "outputFlagExpression": "toOutputGrainBoundary",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2471,7 +2475,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 64,
       "outputFlagExpression": "toOutputGrainBoundary",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2500,7 +2504,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 65,
       "outputFlagExpression": "toOutputGrainBoundary",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2529,7 +2533,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 66,
       "outputFlagExpression": "toOutputCracking",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2584,7 +2588,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 68,
       "outputFlagExpression": "toOutputHighBurnupStructure || toOutputChromiumContent",
-      "unitURI": "https://qudt.org/vocab/unit/PERCENT",
+      "unitURI": "http://qudt.org/vocab/unit/PERCENT",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2636,7 +2640,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 70,
       "outputFlagExpression": "0",
-      "unitURI": "https://qudt.org/vocab/unit/HR",
+      "unitURI": "http://qudt.org/vocab/unit/HR",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2662,7 +2666,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 71,
       "outputFlagExpression": "0",
-      "unitURI": "https://qudt.org/vocab/unit/KiloGM-PER-M3",
+      "unitURI": "http://qudt.org/vocab/unit/KiloGM-PER-M3",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2860,7 +2864,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 78,
       "outputFlagExpression": "toOutputVenting",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2889,7 +2893,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 79,
       "outputFlagExpression": "toOutputVenting",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2918,7 +2922,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 80,
       "outputFlagExpression": "toOutputVenting",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2947,7 +2951,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 81,
       "outputFlagExpression": "toOutputVenting",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -2976,7 +2980,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 82,
       "outputFlagExpression": "toOutputVenting",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3005,7 +3009,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 83,
       "outputFlagExpression": "toOutputVenting",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3031,7 +3035,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 84,
       "outputFlagExpression": "toOutputVenting",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3060,7 +3064,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 85,
       "outputFlagExpression": "toOutputHighBurnupStructure",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3086,7 +3090,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 86,
       "outputFlagExpression": "0",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3115,7 +3119,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 87,
       "outputFlagExpression": "toOutputStoichiometryDeviation",
-      "unitURI": "https://qudt.org/vocab/unit/MegaPA"
+      "unitURI": "http://qudt.org/vocab/unit/MegaPA"
     },
     {
       "@id": "sciantix-variable:state_variable:stoichiometry-deviation",
@@ -3135,7 +3139,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 88,
       "outputFlagExpression": "toOutputStoichiometryDeviation",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3161,7 +3165,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 89,
       "outputFlagExpression": "toOutputStoichiometryDeviation",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS"
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS"
     },
     {
       "@id": "sciantix-variable:state_variable:fuel-oxygen-partial-pressure",
@@ -3181,7 +3185,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 90,
       "outputFlagExpression": "toOutputStoichiometryDeviation",
-      "unitURI": "https://qudt.org/vocab/unit/MegaPA",
+      "unitURI": "http://qudt.org/vocab/unit/MegaPA",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3207,7 +3211,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 91,
       "outputFlagExpression": "toOutputStoichiometryDeviation",
-      "unitURI": "https://qudt.org/vocab/unit/KiloJ-PER-MOL"
+      "unitURI": "http://qudt.org/vocab/unit/KiloJ-PER-MOL"
     },
     {
       "@id": "sciantix-variable:state_variable:specific-power",
@@ -3227,7 +3231,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 92,
       "outputFlagExpression": "0",
-      "unitURI": "https://qudt.org/vocab/unit/MegaW-PER-KiloGM"
+      "unitURI": "http://qudt.org/vocab/unit/MegaW-PER-KiloGM"
     },
     {
       "@id": "sciantix-variable:state_variable:hbs-porosity",
@@ -3247,7 +3251,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 93,
       "outputFlagExpression": "toOutputHighBurnupStructure",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3299,7 +3303,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 95,
       "outputFlagExpression": "toOutputHighBurnupStructure",
-      "unitURI": "https://qudt.org/vocab/unit/M3",
+      "unitURI": "http://qudt.org/vocab/unit/M3",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3325,7 +3329,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 96,
       "outputFlagExpression": "toOutputHighBurnupStructure",
-      "unitURI": "https://qudt.org/vocab/unit/M",
+      "unitURI": "http://qudt.org/vocab/unit/M",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3455,7 +3459,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 101,
       "outputFlagExpression": "toOutputChromiumContent",
-      "unitURI": "https://qudt.org/vocab/unit/MicroGM-PER-GM",
+      "unitURI": "http://qudt.org/vocab/unit/MicroGM-PER-GM",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3481,7 +3485,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 102,
       "outputFlagExpression": "0",
-      "unitURI": "https://qudt.org/vocab/unit/M",
+      "unitURI": "http://qudt.org/vocab/unit/M",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3507,7 +3511,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 103,
       "outputFlagExpression": "0",
-      "unitURI": "https://qudt.org/vocab/unit/KiloGM-PER-M3",
+      "unitURI": "http://qudt.org/vocab/unit/KiloGM-PER-M3",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3689,7 +3693,7 @@
       "sourceFunction": "initializeSciantixVariable",
       "sourceArrayIndex": 110,
       "outputFlagExpression": "0",
-      "unitURI": "https://qudt.org/vocab/unit/M2-PER-SEC",
+      "unitURI": "http://qudt.org/vocab/unit/M2-PER-SEC",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
@@ -3707,7 +3711,7 @@
       "name": "Resolution rate",
       "label": "Resolution rate",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getScalingFactorsNames",
@@ -3723,7 +3727,7 @@
       "name": "Trapping rate",
       "label": "Trapping rate",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getScalingFactorsNames",
@@ -3739,7 +3743,7 @@
       "name": "Nucleation rate",
       "label": "Nucleation rate",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getScalingFactorsNames",
@@ -3755,7 +3759,7 @@
       "name": "Diffusivity",
       "label": "Diffusivity",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getScalingFactorsNames",
@@ -3771,7 +3775,7 @@
       "name": "Diffusivity2",
       "label": "Diffusivity2",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getScalingFactorsNames",
@@ -3787,7 +3791,7 @@
       "name": "Temperature",
       "label": "Temperature",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getScalingFactorsNames",
@@ -3803,7 +3807,7 @@
       "name": "Fission rate",
       "label": "Fission rate",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getScalingFactorsNames",
@@ -3819,7 +3823,7 @@
       "name": "Helium production rate",
       "label": "Helium production rate",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getScalingFactorsNames",
@@ -3835,7 +3839,7 @@
       "name": "Dummy",
       "label": "Dummy",
       "unit": "dimensionless",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getScalingFactorsNames",
@@ -3894,7 +3898,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/KiloGM-PER-M3",
+      "unitURI": "http://qudt.org/vocab/unit/KiloGM-PER-M3",
       "value": 10960.0,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -3915,7 +3919,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/M",
+      "unitURI": "http://qudt.org/vocab/unit/M",
       "value": 5.47e-10,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -3954,7 +3958,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/M",
+      "unitURI": "http://qudt.org/vocab/unit/M",
       "value": 6e-06,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -3975,7 +3979,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/M",
+      "unitURI": "http://qudt.org/vocab/unit/M",
       "value": 1e-09,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -3996,7 +4000,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/N-PER-M",
+      "unitURI": "http://qudt.org/vocab/unit/N-PER-M",
       "value": 0.7,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -4017,7 +4021,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/M3",
+      "unitURI": "http://qudt.org/vocab/unit/M3",
       "value": 4.09e-29,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -4038,7 +4042,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/M3",
+      "unitURI": "http://qudt.org/vocab/unit/M3",
       "value": 7.8e-30,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -4059,11 +4063,19 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/M",
-      "value": {
-        "UO2": 5e-10,
-        "UO2HBS": 0.0
-      },
+      "unitURI": "http://qudt.org/vocab/unit/M",
+      "value": [
+        {
+          "@type": "schema:PropertyValue",
+          "name": "UO2",
+          "value": 5e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "UO2HBS",
+          "value": 0.0
+        }
+      ],
       "valueSource": "src/operations/SetMatrix.C"
     },
     {
@@ -4083,7 +4095,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/M2-PER-SEC"
+      "unitURI": "http://qudt.org/vocab/unit/M2-PER-SEC"
     },
     {
       "@id": "sciantix-variable:matrix_property:matrix-semidihedral-angle",
@@ -4102,11 +4114,19 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/RAD",
-      "value": {
-        "UO2": 0.872664626,
-        "UO2HBS": 0.0
-      },
+      "unitURI": "http://qudt.org/vocab/unit/RAD",
+      "value": [
+        {
+          "@type": "schema:PropertyValue",
+          "name": "UO2",
+          "value": 0.872664626
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "UO2HBS",
+          "value": 0.0
+        }
+      ],
       "valueSource": "src/operations/SetMatrix.C"
     },
     {
@@ -4126,7 +4146,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "value": 0.168610764,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -4147,7 +4167,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/M",
+      "unitURI": "http://qudt.org/vocab/unit/M",
       "value": 1.5e-07,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -4168,7 +4188,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/K",
+      "unitURI": "http://qudt.org/vocab/unit/K",
       "value": 1273.15,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -4189,7 +4209,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/PER-SEC"
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC"
     },
     {
       "@id": "sciantix-variable:matrix_property:matrix-pore-nucleation-rate",
@@ -4208,7 +4228,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/PER-SEC"
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC"
     },
     {
       "@id": "sciantix-variable:matrix_property:matrix-pore-resolution-rate",
@@ -4227,7 +4247,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/PER-SEC"
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC"
     },
     {
       "@id": "sciantix-variable:matrix_property:matrix-pore-trapping-rate",
@@ -4246,7 +4266,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/PER-SEC"
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC"
     },
     {
       "@id": "sciantix-variable:matrix_property:matrix-chromium-content",
@@ -4265,7 +4285,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/MicroGM-PER-GM"
+      "unitURI": "http://qudt.org/vocab/unit/MicroGM-PER-GM"
     },
     {
       "@id": "sciantix-variable:matrix_property:matrix-chromium-solubility",
@@ -4410,7 +4430,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/MegaPA"
+      "unitURI": "http://qudt.org/vocab/unit/MegaPA"
     },
     {
       "@id": "sciantix-variable:matrix_property:matrix-poisson-ratio",
@@ -4429,7 +4449,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "value": 0.32,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -4450,7 +4470,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/J-PER-M2",
+      "unitURI": "http://qudt.org/vocab/unit/J-PER-M2",
       "value": 2,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -4471,7 +4491,7 @@
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "https://qudt.org/vocab/unit/MegaPA"
+      "unitURI": "http://qudt.org/vocab/unit/MegaPA"
     },
     {
       "@id": "sciantix-variable:gas_property:gas-atomic-number",
@@ -4490,12 +4510,24 @@
       "source": "include/classes/Gas.h",
       "sourceFile": "include/classes/Gas.h",
       "sourceClass": "Gas",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
-      "value": {
-        "Xe": 54,
-        "Kr": 36,
-        "He": 2
-      },
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "value": [
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe",
+          "value": 54
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr",
+          "value": 36
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "He",
+          "value": 2
+        }
+      ],
       "valueSource": "src/operations/SetGas.C"
     },
     {
@@ -4515,12 +4547,24 @@
       "source": "include/classes/Gas.h",
       "sourceFile": "include/classes/Gas.h",
       "sourceClass": "Gas",
-      "unitURI": "https://qudt.org/vocab/unit/AMU",
-      "value": {
-        "Xe": 135,
-        "Xe133": 133,
-        "Kr85m": 85
-      },
+      "unitURI": "http://qudt.org/vocab/unit/AMU",
+      "value": [
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe",
+          "value": 135
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe133",
+          "value": 133
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr85m",
+          "value": 85
+        }
+      ],
       "valueSource": "src/operations/SetGas.C"
     },
     {
@@ -4540,7 +4584,7 @@
       "source": "include/classes/Gas.h",
       "sourceFile": "include/classes/Gas.h",
       "sourceClass": "Gas",
-      "unitURI": "https://qudt.org/vocab/unit/M3",
+      "unitURI": "http://qudt.org/vocab/unit/M3",
       "value": 8.48e-29,
       "valueSource": "src/operations/SetGas.C"
     },
@@ -4561,14 +4605,34 @@
       "source": "include/classes/Gas.h",
       "sourceFile": "include/classes/Gas.h",
       "sourceClass": "Gas",
-      "unitURI": "https://qudt.org/vocab/unit/PER-SEC",
-      "value": {
-        "Xe": 0.0,
-        "Xe133": 1.53e-06,
-        "Kr": 0.0,
-        "Kr85m": 4.3e-05,
-        "He": 0.0
-      },
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC",
+      "value": [
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe",
+          "value": 0.0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe133",
+          "value": 1.53e-06
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr",
+          "value": 0.0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr85m",
+          "value": 4.3e-05
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "He",
+          "value": 0.0
+        }
+      ],
       "valueSource": "src/operations/SetGas.C"
     },
     {
@@ -4588,14 +4652,34 @@
       "source": "include/classes/Gas.h",
       "sourceFile": "include/classes/Gas.h",
       "sourceClass": "Gas",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS",
-      "value": {
-        "Xe": 1.0,
-        "Xe133": 1.25,
-        "Kr": 1.0,
-        "Kr85m": 1.31,
-        "He": 1.0
-      },
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "value": [
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe",
+          "value": 1.0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe133",
+          "value": 1.25
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr",
+          "value": 1.0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr85m",
+          "value": 1.31
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "He",
+          "value": 1.0
+        }
+      ],
       "valueSource": "src/operations/SetGas.C"
     },
     {
@@ -4652,14 +4736,38 @@
       "sourceFile": "include/classes/System.h",
       "sourceClass": "System",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerFission",
-      "value": {
-        "Xe in UO2": 0.24,
-        "Xe in UO2HBS": 0.24,
-        "Kr in UO2": 0.03,
-        "He in UO2": 0.0022,
-        "Xe133 in UO2": 0.066534,
-        "Kr85m in UO2": 0.013027
-      },
+      "value": [
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe in UO2",
+          "value": 0.24
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe in UO2HBS",
+          "value": 0.24
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr in UO2",
+          "value": 0.03
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "He in UO2",
+          "value": 0.0022
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe133 in UO2",
+          "value": 0.066534
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr85m in UO2",
+          "value": 0.013027
+        }
+      ],
       "valueSource": "src/operations/SetSystem.C"
     },
     {
@@ -4679,15 +4787,39 @@
       "source": "include/classes/System.h",
       "sourceFile": "include/classes/System.h",
       "sourceClass": "System",
-      "unitURI": "https://qudt.org/vocab/unit/M",
-      "value": {
-        "Xe in UO2": 2.1e-10,
-        "Xe in UO2HBS": 2.1e-10,
-        "Kr in UO2": 2.1e-10,
-        "He in UO2": 4.73e-11,
-        "Xe133 in UO2": 2.1e-10,
-        "Kr85m in UO2": 2.1e-10
-      },
+      "unitURI": "http://qudt.org/vocab/unit/M",
+      "value": [
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe in UO2",
+          "value": 2.1e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe in UO2HBS",
+          "value": 2.1e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr in UO2",
+          "value": 2.1e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "He in UO2",
+          "value": 4.73e-11
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe133 in UO2",
+          "value": 2.1e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr85m in UO2",
+          "value": 2.1e-10
+        }
+      ],
       "valueSource": "src/operations/SetSystem.C"
     },
     {
@@ -4707,7 +4839,7 @@
       "source": "include/classes/System.h",
       "sourceFile": "include/classes/System.h",
       "sourceClass": "System",
-      "unitURI": "https://qudt.org/vocab/unit/M3"
+      "unitURI": "http://qudt.org/vocab/unit/M3"
     },
     {
       "@id": "sciantix-variable:system_property:system-diffusivity",
@@ -4726,7 +4858,7 @@
       "source": "include/classes/System.h",
       "sourceFile": "include/classes/System.h",
       "sourceClass": "System",
-      "unitURI": "https://qudt.org/vocab/unit/M2-PER-SEC"
+      "unitURI": "http://qudt.org/vocab/unit/M2-PER-SEC"
     },
     {
       "@id": "sciantix-variable:system_property:system-bubble-diffusivity",
@@ -4745,7 +4877,7 @@
       "source": "include/classes/System.h",
       "sourceFile": "include/classes/System.h",
       "sourceClass": "System",
-      "unitURI": "https://qudt.org/vocab/unit/M2-PER-SEC"
+      "unitURI": "http://qudt.org/vocab/unit/M2-PER-SEC"
     },
     {
       "@id": "sciantix-variable:system_property:system-henry-constant",
@@ -4784,7 +4916,7 @@
       "source": "include/classes/System.h",
       "sourceFile": "include/classes/System.h",
       "sourceClass": "System",
-      "unitURI": "https://qudt.org/vocab/unit/PER-SEC"
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC"
     },
     {
       "@id": "sciantix-variable:system_property:system-trapping-rate",
@@ -4803,7 +4935,7 @@
       "source": "include/classes/System.h",
       "sourceFile": "include/classes/System.h",
       "sourceClass": "System",
-      "unitURI": "https://qudt.org/vocab/unit/PER-SEC"
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC"
     },
     {
       "@id": "sciantix-variable:system_property:system-nucleation-rate",
@@ -4822,7 +4954,7 @@
       "source": "include/classes/System.h",
       "sourceFile": "include/classes/System.h",
       "sourceClass": "System",
-      "unitURI": "https://qudt.org/vocab/unit/PER-SEC"
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC"
     },
     {
       "@id": "sciantix-variable:system_property:system-pore-nucleation-rate",
@@ -4841,7 +4973,7 @@
       "source": "include/classes/System.h",
       "sourceFile": "include/classes/System.h",
       "sourceClass": "System",
-      "unitURI": "https://qudt.org/vocab/unit/PER-SEC"
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC"
     },
     {
       "@id": "sciantix-variable:system_property:system-modes",
@@ -4860,7 +4992,7 @@
       "source": "include/classes/System.h",
       "sourceFile": "include/classes/System.h",
       "sourceClass": "System",
-      "unitURI": "https://qudt.org/vocab/unit/UNITLESS"
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS"
     },
     {
       "@id": "sciantix-variable:system_property:system-production-rate",
@@ -4897,14 +5029,38 @@
       "source": "include/classes/System.h",
       "sourceFile": "include/classes/System.h",
       "sourceClass": "System",
-      "value": {
-        "Xe in UO2": 0,
-        "Xe in UO2HBS": 1,
-        "Kr in UO2": 0,
-        "He in UO2": 0,
-        "Xe133 in UO2": 0,
-        "Kr85m in UO2": 0
-      },
+      "value": [
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe in UO2",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe in UO2HBS",
+          "value": 1
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr in UO2",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "He in UO2",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe133 in UO2",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr85m in UO2",
+          "value": 0
+        }
+      ],
       "valueSource": "src/operations/SetSystem.C"
     },
     {

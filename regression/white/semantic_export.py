@@ -11,6 +11,7 @@ import os
 import re
 import subprocess
 from datetime import datetime, timezone
+from decimal import Decimal
 from typing import Dict, List, Tuple
 
 from regression.white.variable_metadata_export import (
@@ -183,58 +184,193 @@ def _load_experimental_swelling(white_root: str) -> Dict[str, float]:
     return measurements
 
 
-def export_white_experimental_measurements(white_root: str) -> str:
-    """Export White validation measurements as a compact JSON-LD dataset.
 
-    The source values come from ``data/ig_swelling.txt`` and are represented as
-    SOSA observations inside a DCAT dataset. The export is regenerated together
-    with the White semantic sidecars.
+
+# ---------------------------------------------------------------------------
+# Validation graph (v0.6 of the formalisation, mapping of 29/11/2026).
+#
+# The JSON-LD files written below are RDF as they are: imported in a triple
+# store together with the TBox (metadata/validation/sciantix_validation_tbox.ttl)
+# they are the ABox of the validation of SCIANTIX on the White (2004) cases.
+# Every key is a compact IRI declared in the @context, so no key is dropped
+# when the files are read as RDF.
+#
+# Namespaces of 'sciantix-variable:' and 'white-measurement:' are provisional
+# (to be agreed with E. Cappellari); they follow the 'model:' namespace.
+# ---------------------------------------------------------------------------
+_PREFIXES = {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "ssn-system": "http://www.w3.org/ns/ssn/systems/",
+    "p-plan": "http://purl.org/net/p-plan#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "schema": "https://schema.org/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "nmunit": "https://w3id.org/nm-kos/unit#",
+    "nmkos": "https://w3id.org/nm-kos/terms#",
+    "model": "https://w3id.org/nm-kos/sciantix/model#",
+    "sciantix-variable": "https://w3id.org/nm-kos/sciantix/variable#",
+    "white-measurement": "https://w3id.org/nm-kos/sciantix/white-measurement#",
+    "val": "https://w3id.org/sciantix/validation#",
+    "d": "https://w3id.org/sciantix/validation/data/",
+}
+_CONTEXT = dict(_PREFIXES)
+
+_GITHUB_REPO = "https://github.com/sciantix/sciantix-official"
+_PROJECT_BRANCH = "project/NEO4MAT_DIVA"
+_SWELLING_VARIABLE = "sciantix-variable:state_variable:intergranular-gas-swelling"
+_PUBLICATION = _DCTERMS_SOURCES[0]
+_SCT = f"d:sciantix-{_SCIANTIX_VERSION}"
+_SOLVER = "d:solver-sda-non-quasi-stationary"
+
+
+def _ref(iri: str) -> dict:
+    """Node reference (an IRI, possibly compact)."""
+    return {"@id": iri}
+
+
+def _en(text: str) -> dict:
+    """String with English language tag."""
+    return {"@value": text, "@language": "en"}
+
+
+def _num(value):
+    """Numeric literal written as in Turtle: integer, decimal, or double.
+
+    Integers stay JSON numbers (xsd:integer). Other numbers keep their
+    shortest decimal text: xsd:decimal, or xsd:double when the text has an
+    exponent. Text tokens stay plain strings.
     """
-    measurements = _load_experimental_swelling(white_root)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return str(value)
+    if isinstance(value, int):
+        return value
+    text = repr(float(value))
+    if "e" in text or "inf" in text or "nan" in text:
+        return {"@value": text, "@type": "xsd:double"}
+    return {"@value": text, "@type": "xsd:decimal"}
+
+
+def _decimal(text: str) -> dict:
+    return {"@value": text, "@type": "xsd:decimal"}
+
+
+def _times_100(value: float) -> str:
+    """value x 100 as exact decimal text (parity_plot.py: extract_last(...) * 100)."""
+    product = (Decimal(repr(float(value))) * 100).normalize()
+    return format(product, "f")
+
+
+def _slug(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+
+
+def _short_case(case_id: str) -> str:
+    return case_id.replace("test_White2004_", "")
+
+
+def _case_node(case_id: str) -> str:
+    return f"d:case-{_short_case(case_id)}"
+
+
+def _git_ref(cwd: str) -> str:
+    """Commit used in the GitHub links (falls back to the project branch)."""
+    ref = _git_value(["rev-parse", "HEAD"], cwd)
+    return _PROJECT_BRANCH if ref == "unknown" else ref
+
+
+def _github_blob(ref: str, path: str) -> dict:
+    return _ref(f"{_GITHUB_REPO}/blob/{ref}/regression/white/{path}")
+
+
+def _github_tree(ref: str, path: str = "") -> dict:
+    suffix = f"/regression/white/{path}".rstrip("/") if path is not None else ""
+    return _ref(f"{_GITHUB_REPO}/tree/{ref}{suffix}")
+
+
+def _write_jsonld(path: str, graph: List[dict]) -> None:
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump({"@context": _CONTEXT, "@graph": graph}, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+
+
+def _load_experimental_swelling_text(white_root: str) -> Dict[str, str]:
+    """Same as _load_experimental_swelling, keeping the number as written."""
+    path = os.path.join(white_root, _EXPERIMENTAL_SWELLING_FILE)
+    measurements = {}
+    with open(path, "r", encoding="utf-8") as handle:
+        for line in handle:
+            raw = line.strip()
+            if raw:
+                case_id, value = raw.split()[:2]
+                measurements[case_id] = value
+    return measurements
+
+
+def export_white_experimental_measurements(white_root: str) -> str:
+    """Export the White measurements as SOSA observations (JSON-LD).
+
+    For each case: the observation (an act) on the fuel sample, its result
+    (a measured value with QUDT number and unit), and the sample. The
+    dataset is the source of the values (``data/ig_swelling.txt``).
+    """
+    measurements = _load_experimental_swelling_text(white_root)
     output_dir = os.path.join(white_root, "metadata", "experimental")
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "white_experimental_measurements.jsonld")
+    ref = _git_ref(white_root)
 
-    payload = {
-        "@context": {
-            "dcat": "http://www.w3.org/ns/dcat#",
-            "dcterms": "http://purl.org/dc/terms/",
-            "qudt": "https://qudt.org/schema/qudt/",
-            "sosa": "http://www.w3.org/ns/sosa/",
-            "xsd": "http://www.w3.org/2001/XMLSchema#",
-            "caseId": "dcterms:identifier",
-            "source": {
-                "@id": "dcterms:source",
-                "@type": "@id",
-            },
-            "quantity": "sosa:observedProperty",
-            "value": "sosa:hasSimpleResult",
-            "unit": "qudt:unit",
-            "measurement": "dcterms:hasPart",
-        },
+    dataset = {
+        "@id": "d:white-2004-dataset",
         "@type": "dcat:Dataset",
+        "skos:prefLabel": _en("White intergranular swelling validation targets for SCIANTIX regression cases"),
         "dcterms:identifier": "white-2004-intergranular-swelling-validation-targets",
         "dcterms:title": "White intergranular swelling validation targets for SCIANTIX regression cases",
         "dcterms:description": "Case-level intergranular gas swelling values used by the SCIANTIX White regression parity workflow.",
-        "source": _DCTERMS_SOURCES,
+        "dcterms:source": [_ref(s) for s in _DCTERMS_SOURCES],
         "dcterms:relation": _EXPERIMENTAL_SWELLING_FILE,
-        "measurement": [
+        "dcterms:hasPart": [_ref(_case_measurement_id(c)) for c in sorted(measurements)],
+        "prov:atLocation": _github_blob(ref, "metadata/experimental/white_experimental_measurements.jsonld"),
+    }
+    graph = [dataset]
+    for case_id, value in sorted(measurements.items()):
+        short = _short_case(case_id)
+        graph += [
             {
                 "@id": _case_measurement_id(case_id),
-                "@type": "sosa:Observation",
-                "caseId": case_id,
-                "quantity": "Intergranular gas swelling",
-                "value": value,
-                "unit": "%",
-            }
-            for case_id, value in sorted(measurements.items())
-        ],
-    }
-
-    with open(output_path, "w", encoding="utf-8") as handle:
-        json.dump(payload, handle, indent=2)
-        handle.write("\n")
-
+                "@type": "val:ExperimentalObservation",
+                "skos:prefLabel": _en(f"measurement, case {short}"),
+                "dcterms:identifier": case_id,
+                "sosa:hasFeatureOfInterest": _ref(f"d:sample-{short}"),
+                "sosa:observedProperty": _ref(_SWELLING_VARIABLE),
+                "sosa:hasResult": _ref(f"d:case-{short}-measured-value"),
+            },
+            {
+                "@id": f"d:case-{short}-measured-value",
+                "@type": "val:MeasuredValue",
+                "skos:prefLabel": _en(f"measured value, case {short}"),
+                "qudt:numericValue": _decimal(value),
+                "qudt:unit": _ref("unit:PERCENT"),
+                "prov:wasDerivedFrom": _ref("d:white-2004-dataset"),
+                "prov:hasPrimarySource": _ref(_PUBLICATION),
+            },
+            {
+                "@id": f"d:sample-{short}",
+                "@type": "sosa:Sample",
+                "skos:prefLabel": _en(f"fuel sample, case {short}"),
+                "dcterms:source": _ref(_PUBLICATION),
+            },
+        ]
+    _write_jsonld(output_path, graph)
     return output_path
 
 
@@ -511,71 +647,247 @@ def _validate_input_payload(payload_json: dict) -> None:
             )
 
 
-def _build_case_metadata(
-    case_id: str,
-    input_files: Dict[str, dict],
-    output_files: Dict[str, dict],
-    software: dict,
-    experimental_measurement: dict,
-) -> dict:
-    """Build the case-level JSON-LD metadata record.
 
-    The result connects native inputs, generated outputs, SCIANTIX software
-    provenance, model/source catalogs, the variable catalog, and the White
-    validation target used by the parity workflow.
-    """
-    return {
-        "@context": {
-            "dcat": "http://www.w3.org/ns/dcat#",
-            "dcterms": "http://purl.org/dc/terms/",
-            "nmkos": "https://w3id.org/nm-kos/terms#",
-            "prov": "http://www.w3.org/ns/prov#",
-            "schema": "https://schema.org/",
-            "sosa": "http://www.w3.org/ns/sosa/",
-            "xsd": "http://www.w3.org/2001/XMLSchema#",
-            "caseId": "dcterms:identifier",
-            "source": {
-                "@id": "dcterms:source",
-                "@type": "@id",
-            },
-            "software": "prov:wasAssociatedWith",
-            "modelCatalog": {
-                "@id": "dcterms:references",
-                "@type": "@id",
-            },
-            "softwareSource": {
-                "@id": "dcterms:source",
-                "@type": "@id",
-            },
-            "variableCatalog": {
-                "@id": "dcterms:references",
-                "@type": "@id",
-            },
-            "experimentalDataset": {
-                "@id": "dcterms:relation",
-                "@type": "@id",
-            },
-            "validationTarget": "sosa:hasResult",
-            "inputFile": "prov:used",
-            "outputFile": "prov:generated",
-            "role": "dcterms:type",
-            "path": "schema:contentUrl",
-            "sha256": "nmkos:sha256",
-            "sizeBytes": "dcat:byteSize",
-            "size_bytes": "dcat:byteSize",
+
+def _input_nodes(case_id: str, ref: str, input_payload: dict, out_columns: Dict[str, dict],
+                 structured_input: dict) -> List[dict]:
+    """Input of the case: input node, history (columns with values),
+    settings (with the models they refer to) and initial conditions."""
+    c = _case_node(case_id)
+    short = _short_case(case_id)
+    files = input_payload["files"]
+    nodes = [{
+        "@id": f"{c}-input",
+        "@type": "val:Input",
+        "skos:prefLabel": _en(f"input, case {short}"),
+        "dcterms:hasPart": [_ref(f"{c}-input-history"), _ref(f"{c}-input-settings"),
+                            _ref(f"{c}-initial-conditions")],
+        "nmkos:sha256": structured_input["sha256"],
+        "dcat:byteSize": structured_input["size_bytes"],
+        "prov:atLocation": _github_blob(ref, f"{case_id}/input.json"),
+    }]
+
+    # history: one column per history quantity, with its values in order
+    history = input_payload["history"]
+    column_ids = []
+    for col in history["columns"]:
+        node_id = f"{c}-ih-{_slug(col['label'])}"
+        column_ids.append(_ref(node_id))
+        node = {
+            "@id": node_id,
+            "@type": ["csvw:Column", "prov:Entity"],
+            "skos:prefLabel": col["label"],
+            "schema:name": col["name"],
+            "schema:position": col["index"],
+            "schema:unitText": col["unit"],
+            "schema:value": {"@list": [_num(row[col["index"]]) for row in history["rows"]]},
+        }
+        echoed = out_columns.get(col["name"])  # the history is echoed in output.txt
+        if echoed:
+            if echoed.get("unitURI"):
+                node["qudt:unit"] = _ref(echoed["unitURI"])
+            if echoed.get("catalogVariable"):
+                node["dcterms:references"] = _ref(echoed["catalogVariable"])
+        nodes.append(node)
+    f = files["history"]
+    nodes.append({
+        "@id": f"{c}-input-history",
+        "@type": "val:InputHistory",
+        "skos:prefLabel": _en(f"input history, case {short}"),
+        "schema:contentUrl": f["path"],
+        "nmkos:sha256": f["sha256"],
+        "dcat:byteSize": f["size_bytes"],
+        "schema:numberOfItems": len(history["rows"]),
+        "csvw:column": column_ids,
+        "rdfs:comment": _en("Catalog variables of the columns from output.jsonld, where the same columns are echoed (input.json gives none)."),
+        "prov:atLocation": _github_blob(ref, f"{case_id}/{f['path']}"),
+    })
+
+    # settings: name, value, and the physical models (or solver) they refer to
+    setting_ids = []
+    for s in input_payload["settings"]:
+        node_id = f"{c}-setting-{s['name']}"
+        setting_ids.append(_ref(node_id))
+        refs = [_ref(m) for m in s.get("related_models", [])]
+        if s["name"] == "iDiffusionSolver" and s["value"] == 2:
+            refs.append(_ref(_SOLVER))
+        node = {
+            "@id": node_id,
+            "@type": "prov:Entity",
+            "skos:prefLabel": s["name"],
+            "schema:name": s["name"],
+            "schema:value": _num(s["value"]),
+            "schema:position": s["index"],
+            "dcterms:description": s["description"],
+            "nmkos:sourceLine": s["source_line"],
+        }
+        if refs:
+            node["dcterms:references"] = refs
+        nodes.append(node)
+    f = files["settings"]
+    nodes.append({
+        "@id": f"{c}-input-settings",
+        "@type": "val:InputSettings",
+        "skos:prefLabel": _en(f"input settings, case {short}"),
+        "schema:contentUrl": f["path"],
+        "nmkos:sha256": f["sha256"],
+        "dcat:byteSize": f["size_bytes"],
+        "schema:numberOfItems": len(input_payload["settings"]),
+        "dcterms:hasPart": setting_ids,
+        "rdfs:comment": _en("References to models from related_models of input.json; the reference of iDiffusionSolver to the solver follows the description of the setting (value 2)."),
+        "prov:atLocation": _github_blob(ref, f"{case_id}/{f['path']}"),
+    })
+
+    # initial conditions: one block of values per comment line
+    block_ids = []
+    for b in input_payload["initial_conditions"]:
+        node_id = f"{c}-ic-{b['index']}"
+        block_ids.append(_ref(node_id))
+        nodes.append({
+            "@id": node_id,
+            "@type": "prov:Entity",
+            "skos:prefLabel": b["description"],
+            "schema:position": b["index"],
+            "schema:value": {"@list": [_num(v) for v in b["values"]]},
+            "dcterms:description": b["description"],
+            "nmkos:sourceLine": b["source_line"],
+        })
+    f = files["initial_conditions"]
+    nodes.append({
+        "@id": f"{c}-initial-conditions",
+        "@type": "val:InitialConditions",
+        "skos:prefLabel": _en(f"initial conditions, case {short}"),
+        "schema:contentUrl": f["path"],
+        "nmkos:sha256": f["sha256"],
+        "dcat:byteSize": f["size_bytes"],
+        "schema:numberOfItems": len(input_payload["initial_conditions"]),
+        "dcterms:hasPart": block_ids,
+        "prov:atLocation": _github_blob(ref, f"{case_id}/{f['path']}"),
+    })
+    return nodes
+
+
+def _output_nodes(case_id: str, ref: str, columns: List[dict], native_output: dict) -> List[dict]:
+    """output.txt as a table: the output node and its columns (no rows:
+    the values stay in output.txt and output.json)."""
+    c = _case_node(case_id)
+    short = _short_case(case_id)
+    nodes = []
+    column_ids = []
+    for col in columns:
+        node_id = f"{c}-out-{_slug(col['label'])}"
+        column_ids.append(_ref(node_id))
+        node = {
+            "@id": node_id,
+            "@type": ["csvw:Column", "prov:Entity"],
+            "skos:prefLabel": col["label"],
+            "schema:name": col["name"],
+            "schema:position": col["index"],
+            "schema:unitText": col["unit"],
+        }
+        if col.get("unitURI"):
+            node["qudt:unit"] = _ref(col["unitURI"])
+        if col.get("catalogVariable"):
+            node["dcterms:references"] = _ref(col["catalogVariable"])
+        nodes.append(node)
+    nodes.insert(0, {
+        "@id": f"{c}-output",
+        "@type": "val:Output",
+        "skos:prefLabel": _en(f"output, case {short}"),
+        "schema:contentUrl": native_output["path"],
+        "dcterms:format": "text/tab-separated-values",
+        "nmkos:sha256": native_output["sha256"],
+        "dcat:byteSize": native_output["size_bytes"],
+        "dcterms:hasFormat": "output.jsonld",
+        "schema:numberOfItems": len(columns),
+        "csvw:column": column_ids,
+        "prov:atLocation": _github_blob(ref, f"{case_id}/{native_output['path']}"),
+    })
+    return nodes
+
+
+def _case_record_nodes(case_id: str, ref: str, columns: List[dict], rows: List[List[object]],
+                       native_output: dict, gold: dict) -> List[dict]:
+    """The validation case and its run: case, simulation, computed
+    observation and value, comparison, gold output and regression check.
+    The measured observation and value are in white_experimental_measurements.jsonld."""
+    c = _case_node(case_id)
+    short = _short_case(case_id)
+    swelling = next(col for col in columns if col.get("catalogVariable") == _SWELLING_VARIABLE)
+    last = rows[-1][swelling["index"]]
+    swelling_column = f"{c}-out-{_slug(swelling['label'])}"
+    nodes = [
+        {
+            "@id": c,
+            "@type": "val:ValidationCase",
+            "skos:prefLabel": _en(f"case {short}"),
+            "dcterms:identifier": case_id,
+            "dcterms:source": [_ref(s) for s in _DCTERMS_SOURCES],
+            "dcterms:hasPart": _ref(f"{c}-input"),
+            "sosa:hasMember": _ref(_case_measurement_id(case_id)),
+            "prov:atLocation": _github_tree(ref, case_id),
         },
-        "@type": ["prov:Activity", "dcat:Dataset"],
-        "caseId": case_id,
-        "source": _DCTERMS_SOURCES,
-        "modelCatalog": _MODEL_CATALOG,
-        "softwareSource": _SOFTWARE_SOURCES,
-        "variableCatalog": _VARIABLE_CATALOG,
-        "experimentalDataset": _EXPERIMENTAL_MEASUREMENTS,
-        "validationTarget": experimental_measurement,
-        "software": software,
-        "inputFile": list(input_files.values()),
-        "outputFile": list(output_files.values()),
-    }
+        {
+            "@id": f"{c}-simulation",
+            "@type": "val:Simulation",
+            "skos:prefLabel": _en(f"simulation, case {short}"),
+            "prov:wasAssociatedWith": _ref(_SCT),
+            "prov:used": _ref(f"{c}-input"),
+            "prov:generated": [_ref(f"{c}-computed-value"), _ref(f"{c}-output")],
+            "p-plan:correspondsToStep": _ref("d:simulation-procedure"),
+        },
+        {
+            "@id": f"{c}-computed",
+            "@type": "val:ComputedObservation",
+            "skos:prefLabel": _en(f"calculation, case {short}"),
+            "sosa:hasFeatureOfInterest": _ref(f"d:sample-{short}"),
+            "sosa:observedProperty": _ref(_SWELLING_VARIABLE),
+            "sosa:madeBySensor": _ref(_SCT),
+            "sosa:hasResult": _ref(f"{c}-computed-value"),
+        },
+        {
+            # computed value = last row of the swelling column x 100, as in
+            # parity_plot.py (extract_last(...) * 100)
+            "@id": f"{c}-computed-value",
+            "@type": "val:ComputedValue",
+            "skos:prefLabel": _en(f"computed value, case {short}"),
+            "qudt:numericValue": _decimal(_times_100(last)),
+            "qudt:unit": _ref("unit:PERCENT"),
+            "prov:wasGeneratedBy": _ref(f"{c}-simulation"),
+            "prov:wasDerivedFrom": [_ref(f"{c}-output"), _ref(swelling_column)],
+            "dcterms:description": _en(f"last row of column index {swelling['index']} = {last}, x 100"),
+            "prov:atLocation": _github_blob(ref, f"{case_id}/output.jsonld"),
+        },
+        {
+            "@id": f"{c}-comparison",
+            "@type": "val:Comparison",
+            "skos:prefLabel": _en(f"comparison, case {short}"),
+            "prov:used": [_ref(c), _ref(f"{c}-measured-value"), _ref(f"{c}-computed-value")],
+            "p-plan:correspondsToStep": _ref("d:comparison-procedure"),
+        },
+    ]
+    if gold:
+        same = gold["sha256"] == native_output["sha256"]
+        nodes += [
+            {
+                "@id": f"{c}-gold-output",
+                "@type": "val:GoldOutput",
+                "skos:prefLabel": _en(f"gold output, case {short}"),
+                "schema:contentUrl": gold["path"],
+                "nmkos:sha256": gold["sha256"],
+                "prov:wasAttributedTo": _ref(_SCT),
+                "prov:atLocation": _github_blob(ref, f"{case_id}/{gold['path']}"),
+            },
+            {
+                "@id": f"{c}-regression-check",
+                "@type": "val:RegressionCheck",
+                "skos:prefLabel": _en(f"regression check, case {short}"),
+                "prov:used": [_ref(f"{c}-gold-output"), _ref(f"{c}-output")],
+                "rdfs:comment": _en("sha256 of output_gold.txt " + ("equals" if same else "differs from")
+                                    + " the sha256 of output.txt in case_metadata.jsonld."),
+            },
+        ]
+    return nodes
 
 
 def export_white_case_semantic_outputs(case_dir: str) -> Tuple[str, str, str, str]:
@@ -584,8 +896,10 @@ def export_white_case_semantic_outputs(case_dir: str) -> Tuple[str, str, str, st
     The function writes:
     - ``input.json`` for structured native input data;
     - ``output.json`` for the tabular SCIANTIX output;
-    - ``output.jsonld`` for RDF-mappable table metadata;
-    - ``case_metadata.jsonld`` for case-level provenance and source links.
+    - ``output.jsonld``: output.txt as a table (output node and columns), RDF;
+    - ``case_metadata.jsonld``: the validation record of the case (case,
+      input, simulation, computed observation and value, comparison,
+      gold output, regression check), RDF.
     """
     output_txt = os.path.join(case_dir, "output.txt")
     input_json = os.path.join(case_dir, "input.json")
@@ -602,14 +916,13 @@ def export_white_case_semantic_outputs(case_dir: str) -> Tuple[str, str, str, st
     label_map = _load_variable_label_map(white_root)
     columns = _build_columns(header, label_map)
     case_id = os.path.basename(os.path.normpath(case_dir))
-    experimental_swelling = _load_experimental_swelling(white_root).get(case_id)
-    if experimental_swelling is None:
+    ref = _git_ref(case_dir)
+    if case_id not in _load_experimental_swelling(white_root):
         # A case with no entry in data/ig_swelling.txt is a metadata gap, not a
-        # physics failure: emit the case without a validation target and warn.
+        # physics failure: the comparison then refers to a missing measured value.
         print(
-            f"WARNING: no experimental swelling value for {case_id}; "
-            f"case_metadata.jsonld will omit validationTarget "
-            f"(add the case to {_EXPERIMENTAL_SWELLING_FILE} to restore it)."
+            f"WARNING: no experimental swelling value for {case_id} "
+            f"(add the case to {_EXPERIMENTAL_SWELLING_FILE})."
         )
 
     payload_input_json = {
@@ -622,9 +935,7 @@ def export_white_case_semantic_outputs(case_dir: str) -> Tuple[str, str, str, st
         "history": input_payload["history"],
         "initial_conditions": input_payload["initial_conditions"],
     }
-
     _validate_input_payload(payload_input_json)
-
     with open(input_json, "w", encoding="utf-8") as handle:
         json.dump(payload_input_json, handle, indent=2)
         handle.write("\n")
@@ -639,78 +950,22 @@ def export_white_case_semantic_outputs(case_dir: str) -> Tuple[str, str, str, st
             "rows": rows,
         },
     }
-
     _validate_export_payload(payload_json)
-
     with open(output_json, "w", encoding="utf-8") as handle:
         json.dump(payload_json, handle, indent=2)
         handle.write("\n")
 
-    payload_jsonld = {
-        "@context": {
-            "csvw": "http://www.w3.org/ns/csvw#",
-            "dcterms": "http://purl.org/dc/terms/",
-            "qudt": "https://qudt.org/schema/qudt/",
-            "schema": "https://schema.org/",
-            "skos": "http://www.w3.org/2004/02/skos/core#",
-            "xsd": "http://www.w3.org/2001/XMLSchema#",
-            "caseId": "dcterms:identifier",
-            "source": {
-                "@id": "dcterms:source",
-                "@type": "@id",
-            },
-            "columns": "csvw:column",
-            "rows": "csvw:row",
-            "label": "skos:prefLabel",
-            "unit": "qudt:unit",
-            "unitURI": {
-                "@id": "qudt:unit",
-                "@type": "@id",
-            },
-            "catalogVariable": {
-                "@id": "dcterms:references",
-                "@type": "@id",
-            },
-            "index": "schema:position",
-            "name": "schema:name",
-        },
-        "@type": "csvw:Table",
-        "caseId": case_id,
-        "source": _DCTERMS_SOURCES,
-        "columns": columns,
-        "rows": rows,
-    }
+    native_output = _file_record(case_dir, "output.txt", "native_output")
+    _write_jsonld(output_jsonld, _output_nodes(case_id, ref, columns, native_output))
 
-    with open(output_jsonld, "w", encoding="utf-8") as handle:
-        json.dump(payload_jsonld, handle, indent=2)
-        handle.write("\n")
-
-    metadata_input_files = dict(input_payload["files"])
-    metadata_input_files["structured_input"] = _file_record(
-        case_dir, "input.json", "structured_input"
-    )
-    output_files = {
-        "native_output": _file_record(case_dir, "output.txt", "native_output"),
-        "structured_output": _file_record(case_dir, "output.json", "structured_output"),
-        "semantic_output": _file_record(case_dir, "output.jsonld", "semantic_output"),
-    }
-    payload_case_metadata = _build_case_metadata(
-        case_id,
-        metadata_input_files,
-        output_files,
-        _software_provenance(case_dir),
-        {
-            "@id": _case_measurement_id(case_id),
-            "quantity": "Intergranular gas swelling",
-            "value": experimental_swelling,
-            "unit": "%",
-            "source": _EXPERIMENTAL_MEASUREMENTS,
-        },
-    )
-
-    with open(case_metadata_jsonld, "w", encoding="utf-8") as handle:
-        json.dump(payload_case_metadata, handle, indent=2)
-        handle.write("\n")
+    structured_input = _file_record(case_dir, "input.json", "structured_input")
+    gold = None
+    if os.path.isfile(os.path.join(case_dir, "output_gold.txt")):
+        gold = _file_record(case_dir, "output_gold.txt", "gold_output")
+    out_columns = {col["name"]: col for col in columns}
+    graph = _case_record_nodes(case_id, ref, columns, rows, native_output, gold)
+    graph += _input_nodes(case_id, ref, input_payload, out_columns, structured_input)
+    _write_jsonld(case_metadata_jsonld, graph)
 
     return input_json, output_json, output_jsonld, case_metadata_jsonld
 
@@ -727,12 +982,150 @@ def _discover_white_cases(white_root: str) -> List[str]:
     return cases
 
 
+def _validation_layer_nodes(case_ids: List[str], ref: str, models: List[Tuple[str, str]]) -> List[dict]:
+    """Shared part of the validation graph: choices of the validation, not
+    data of the code (operator criterion, procedure, matrix, domain, roles of
+    the catalog variables), and the code under validation with its models.
+    Content as in the v0.6 of the formalisation (agreed with E. Cappellari).
+    """
+    history = ["time", "temperature", "fission-rate", "hydrostatic-stress"]
+    nodes = [
+        # experimental evidence (title, author, year, citation: authoritative-sources record)
+        {"@id": _PUBLICATION, "skos:prefLabel": _en("White (2004)")},
+        # variable of interest and influential parameters: catalog variables
+        # (label, name, unit, model: variable catalog) with their validation role
+        {
+            "@id": _SWELLING_VARIABLE,
+            "@type": "val:VariableOfInterest",
+            "skos:scopeNote": _en("The code gives the swelling as a fraction, not as a percentage (column 'Intergranular gas swelling (/)'); the computed value is multiplied by 100."),
+        },
+    ]
+    for key in history:
+        nodes.append({"@id": f"sciantix-variable:history_variable:{key}", "@type": "val:InfluentialParameter"})
+    nodes += [
+        {
+            "@id": "d:white-2004-validation-matrix",
+            "@type": "val:ValidationMatrix",
+            "skos:prefLabel": _en("White 2004 validation matrix"),
+            "dcterms:extent": f"{len(case_ids)} cases",
+            "dcterms:source": _ref(_DCTERMS_SOURCES[1]),
+            "prov:hadMember": [_ref(_case_node(c)) for c in case_ids],
+            "p-plan:isVariableOfPlan": _ref("d:validation-procedure"),
+            "prov:atLocation": _github_tree(ref, ""),
+            "rdfs:comment": _en("Members: the White cases of regression/white with an output.txt."),
+        },
+        {
+            # its ranges (val:Range) are generated by the rule
+            # derive_validation_domain.rq from the satisfactory cases
+            "@id": "d:white-2004-validation-domain",
+            "@type": "val:ValidationDomain",
+            "skos:prefLabel": _en("White 2004 validation domain"),
+            "prov:wasDerivedFrom": _ref("d:white-2004-validation-matrix"),
+        },
+        {
+            "@id": _SCT,
+            "@type": "val:ScientificComputingTool",
+            "skos:prefLabel": _en(f"SCIANTIX {_SCIANTIX_VERSION}"),
+            "schema:name": "SCIANTIX",
+            "schema:softwareVersion": _SCIANTIX_VERSION,
+            "dcterms:type": "simulation code",
+            "schema:softwareHelp": _ref("https://sciantix.github.io/sciantix-official/models.html"),
+            "nmkos:repositoryBranch": _PROJECT_BRANCH,
+            "prov:atLocation": _github_tree(ref, None),
+            "dcterms:hasPart": [_ref(m) for m, _ in models] + [_ref(_SOLVER)],
+            "ssn-system:hasOperatingRange": _ref("d:white-2004-validation-domain"),
+            "rdfs:comment": _en("Name, version, role, documentation and branch from the key 'software' of case_metadata.jsonld. The parts are all the entries of the model catalog (sciantix_physical_models.jsonld), whatever the value of the settings, and the solver used by the cases."),
+        },
+    ]
+    # models: title, category and references are in sciantix_physical_models.jsonld
+    for m, title in models:
+        nodes.append({"@id": m, "@type": "val:PhysicalModel", "skos:prefLabel": _en(title)})
+    nodes += [
+        {
+            "@id": _SOLVER,
+            "@type": "val:NumericalSolver",
+            "skos:prefLabel": _en("SDA without quasi-stationary hypothesis"),
+            "dcterms:identifier": "iDiffusionSolver=2",
+            "dcterms:source": "src/classes/Solver.C",
+            "rdfs:comment": _en("Name from the description of the setting iDiffusionSolver (value 2) in input.json."),
+        },
+        {
+            # set by the operator (E. Cappellari, 13/11/2026)
+            "@id": "d:criterion-factor-2",
+            "@type": "val:DeviationAcceptanceCriterion",
+            "skos:prefLabel": _en("factor-2 band"),
+            "schema:minValue": _decimal("-50.0"),
+            "schema:maxValue": _decimal("100.0"),
+            "qudt:unit": _ref("unit:PERCENT"),
+            "p-plan:isVariableOfPlan": _ref("d:validation-procedure"),
+            "rdfs:comment": _en("-50 % <= D <= +100 %: the band between the lines y = x/2 and y = 2x of the parity plot (regression/core/plot.py, lines 68-71)."),
+        },
+        {
+            "@id": "d:validation-procedure",
+            "@type": "val:ValidationProcedure",
+            "skos:prefLabel": _en("separate-effect validation of SCIANTIX on White (2004)"),
+            "dcterms:source": "ASN Guide No. 28, Sec. 3.3, validation with separate effects",
+        },
+        {
+            "@id": "d:simulation-procedure",
+            "@type": "val:SimulationProcedure",
+            "skos:prefLabel": _en("simulation procedure"),
+            "dcterms:description": _en("Run of the code on the case."),
+            "dcterms:source": "runRegression.sh / regression.runner",
+            "p-plan:isStepOfPlan": _ref("d:validation-procedure"),
+        },
+        {
+            "@id": "d:comparison-procedure",
+            "@type": "val:ComparisonProcedure",
+            "skos:prefLabel": _en("comparison procedure"),
+            "dcterms:description": _en("Deviation D = (computed - measured) / measured x 100; computed = last row of the output column x 100."),
+            "dcterms:source": "regression/white/parity_plot.py; E. Cappellari, 13/11/2026",
+            "p-plan:isStepOfPlan": _ref("d:validation-procedure"),
+            "p-plan:isPrecededBy": _ref("d:simulation-procedure"),
+        },
+        {
+            "@id": "d:assessment-procedure",
+            "@type": "val:AssessmentProcedure",
+            "skos:prefLabel": _en("assessment procedure"),
+            "dcterms:description": _en("Comparison of the deviation with the acceptance criterion of the validation procedure."),
+            "p-plan:isStepOfPlan": _ref("d:validation-procedure"),
+            "p-plan:isPrecededBy": _ref("d:comparison-procedure"),
+        },
+        {
+            "@id": "d:mms-verification",
+            "@type": "val:Verification",
+            "skos:prefLabel": _en("MMS verification of the SCIANTIX solvers"),
+            "dcterms:source": "Pizzocri, Barani, Luzzi (2020), J. Nucl. Mater. 532, 152042, Sec. 2 and Table 1",
+            "prov:used": _ref(_SOLVER),
+        },
+    ]
+    return nodes
+
+
+def export_white_validation_layer(white_root: str) -> str:
+    """Write metadata/validation/white_validation.jsonld (shared part)."""
+    output_dir = os.path.join(white_root, "metadata", "validation")
+    os.makedirs(output_dir, exist_ok=True)
+    output_path = os.path.join(output_dir, "white_validation.jsonld")
+    case_ids = [
+        os.path.basename(d) for d in _discover_white_cases(white_root)
+        if os.path.isfile(os.path.join(d, "output.txt"))
+    ]
+    with open(os.path.join(white_root, "metadata", "models", "sciantix_physical_models.jsonld"),
+              "r", encoding="utf-8") as handle:
+        catalog = json.load(handle)
+    models = [(e["@id"], e["dcterms:title"]) for e in catalog["modelEntry"]]
+    _write_jsonld(output_path, _validation_layer_nodes(case_ids, _git_ref(white_root), models))
+    return output_path
+
+
 def main() -> int:
     """Regenerate all White semantic exports and print the case count."""
     white_root = os.path.dirname(__file__)
     exported = 0
     export_white_experimental_measurements(white_root)
     export_variable_catalog(white_root)
+    export_white_validation_layer(white_root)
 
     for case_dir in _discover_white_cases(white_root):
         output_txt = os.path.join(case_dir, "output.txt")

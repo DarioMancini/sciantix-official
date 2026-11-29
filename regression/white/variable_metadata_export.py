@@ -21,7 +21,10 @@ _CONTEXT = {
     "nmkos": "https://w3id.org/nm-kos/terms#",
     "model": "https://w3id.org/nm-kos/sciantix/model#",
     "prov": "http://www.w3.org/ns/prov#",
-    "qudt": "https://qudt.org/schema/qudt/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    # declared so that the @id of the variables are IRIs, not IRI schemes
+    # (namespace provisional, to be agreed; same base as "model:")
+    "sciantix-variable": "https://w3id.org/nm-kos/sciantix/variable#",
     "schema": "https://schema.org/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "sosa": "http://www.w3.org/ns/sosa/",
@@ -38,8 +41,12 @@ _CONTEXT = {
     "variable": "ssn:hasProperty",
     "category": "dcterms:type",
     "name": "schema:name",
-    "label": "skos:prefLabel",
-    "unit": "qudt:unit",
+    "label": {
+        "@id": "skos:prefLabel",
+        "@language": "en",
+    },
+    # the unit as text; the unit as IRI is unitURI (qudt:unit)
+    "unit": "schema:unitText",
     "unitURI": {
         "@id": "qudt:unit",
         "@type": "@id",
@@ -68,27 +75,27 @@ _NMKOS_UNIT_BASE = "https://w3id.org/nm-kos/unit#"
 
 UNIT_URI_MAP: Dict[str, str] = {
     # Standard SI / physical units  →  QUDT vocab unit IRI
-    "h":             "https://qudt.org/vocab/unit/HR",
-    "K":             "https://qudt.org/vocab/unit/K",
-    "m":             "https://qudt.org/vocab/unit/M",
-    "m2":            "https://qudt.org/vocab/unit/M2",
-    "m3":            "https://qudt.org/vocab/unit/M3",
-    "m2/s":          "https://qudt.org/vocab/unit/M2-PER-SEC",
-    "kg/m3":         "https://qudt.org/vocab/unit/KiloGM-PER-M3",
-    "MPa":           "https://qudt.org/vocab/unit/MegaPA",
-    "atm":           "https://qudt.org/vocab/unit/ATM",
-    "J/m2":          "https://qudt.org/vocab/unit/J-PER-M2",
-    "N/m":           "https://qudt.org/vocab/unit/N-PER-M",
-    "1/s":           "https://qudt.org/vocab/unit/PER-SEC",
-    "dimensionless": "https://qudt.org/vocab/unit/UNITLESS",
-    "/":             "https://qudt.org/vocab/unit/UNITLESS",
-    "%":             "https://qudt.org/vocab/unit/PERCENT",
-    "u":             "https://qudt.org/vocab/unit/AMU",
-    "ug/g":          "https://qudt.org/vocab/unit/MicroGM-PER-GM",
-    "µg/g":          "https://qudt.org/vocab/unit/MicroGM-PER-GM",
-    "rad":           "https://qudt.org/vocab/unit/RAD",
-    "KJ/mol":        "https://qudt.org/vocab/unit/KiloJ-PER-MOL",
-    "MW/kg":         "https://qudt.org/vocab/unit/MegaW-PER-KiloGM",
+    "h":             "http://qudt.org/vocab/unit/HR",
+    "K":             "http://qudt.org/vocab/unit/K",
+    "m":             "http://qudt.org/vocab/unit/M",
+    "m2":            "http://qudt.org/vocab/unit/M2",
+    "m3":            "http://qudt.org/vocab/unit/M3",
+    "m2/s":          "http://qudt.org/vocab/unit/M2-PER-SEC",
+    "kg/m3":         "http://qudt.org/vocab/unit/KiloGM-PER-M3",
+    "MPa":           "http://qudt.org/vocab/unit/MegaPA",
+    "atm":           "http://qudt.org/vocab/unit/ATM",
+    "J/m2":          "http://qudt.org/vocab/unit/J-PER-M2",
+    "N/m":           "http://qudt.org/vocab/unit/N-PER-M",
+    "1/s":           "http://qudt.org/vocab/unit/PER-SEC",
+    "dimensionless": "http://qudt.org/vocab/unit/UNITLESS",
+    "/":             "http://qudt.org/vocab/unit/UNITLESS",
+    "%":             "http://qudt.org/vocab/unit/PERCENT",
+    "u":             "http://qudt.org/vocab/unit/AMU",
+    "ug/g":          "http://qudt.org/vocab/unit/MicroGM-PER-GM",
+    "µg/g":          "http://qudt.org/vocab/unit/MicroGM-PER-GM",
+    "rad":           "http://qudt.org/vocab/unit/RAD",
+    "KJ/mol":        "http://qudt.org/vocab/unit/KiloJ-PER-MOL",
+    "MW/kg":         "http://qudt.org/vocab/unit/MegaW-PER-KiloGM",
     # SCIANTIX domain-specific units  →  nmkos/unit# (preliminary)
     "at/m3":         _NMKOS_UNIT_BASE + "AtomPerM3",
     "at/m3 s":       _NMKOS_UNIT_BASE + "AtomPerM3PerSec",
@@ -840,7 +847,12 @@ def _class_member_variables(
         if instances:
             vals = list(instances.values())
             unique = {round(v, 15) if isinstance(v, float) else v for v in vals}
-            member["value"] = vals[0] if len(unique) == 1 else dict(instances)
+            # one value per instance (material, gas, system): written as
+            # schema:PropertyValue (name + value), so that no key is lost in RDF
+            member["value"] = vals[0] if len(unique) == 1 else [
+                {"@type": "schema:PropertyValue", "name": key, "value": val}
+                for key, val in instances.items()
+            ]
             if field_data.get("valueSource"):
                 member["valueSource"] = field_data["valueSource"]
 
