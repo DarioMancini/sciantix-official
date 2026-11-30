@@ -414,7 +414,7 @@
         "@value": "Deviation D = (computed - measured) / measured x 100; computed = last row of the output column x 100.",
         "@language": "en"
       },
-      "dcterms:source": "regression/white/parity_plot.py; E. Cappellari, 13/11/2026",
+      "dcterms:source": "regression/white/parity_plot.py",
       "p-plan:isStepOfPlan": {
         "@id": "d:validation-procedure"
       },

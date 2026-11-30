@@ -196,7 +196,7 @@ def _load_experimental_swelling(white_root: str) -> Dict[str, float]:
 # when the files are read as RDF.
 #
 # Namespaces of 'sciantix-variable:' and 'white-measurement:' are provisional
-# (to be agreed with E. Cappellari); they follow the 'model:' namespace.
+# (to be agreed); they follow the 'model:' namespace.
 # ---------------------------------------------------------------------------
 _PREFIXES = {
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
@@ -986,7 +986,7 @@ def _validation_layer_nodes(case_ids: List[str], ref: str, models: List[Tuple[st
     """Shared part of the validation graph: choices of the validation, not
     data of the code (operator criterion, procedure, matrix, domain, roles of
     the catalog variables), and the code under validation with its models.
-    Content as in the v0.6 of the formalisation (agreed with E. Cappellari).
+    Content as in the v0.6 of the formalisation.
     """
     history = ["time", "temperature", "fission-rate", "hydrostatic-stress"]
     nodes = [
@@ -1050,7 +1050,7 @@ def _validation_layer_nodes(case_ids: List[str], ref: str, models: List[Tuple[st
             "rdfs:comment": _en("Name from the description of the setting iDiffusionSolver (value 2) in input.json."),
         },
         {
-            # set by the operator (E. Cappellari, 13/11/2026)
+            # set by the operator
             "@id": "d:criterion-factor-2",
             "@type": "val:DeviationAcceptanceCriterion",
             "skos:prefLabel": _en("factor-2 band"),
@@ -1079,7 +1079,7 @@ def _validation_layer_nodes(case_ids: List[str], ref: str, models: List[Tuple[st
             "@type": "val:ComparisonProcedure",
             "skos:prefLabel": _en("comparison procedure"),
             "dcterms:description": _en("Deviation D = (computed - measured) / measured x 100; computed = last row of the output column x 100."),
-            "dcterms:source": "regression/white/parity_plot.py; E. Cappellari, 13/11/2026",
+            "dcterms:source": "regression/white/parity_plot.py",
             "p-plan:isStepOfPlan": _ref("d:validation-procedure"),
             "p-plan:isPrecededBy": _ref("d:simulation-procedure"),
         },
