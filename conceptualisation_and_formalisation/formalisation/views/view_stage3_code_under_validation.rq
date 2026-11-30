@@ -1,6 +1,6 @@
 # View of the validation graph, case 4000-1: Stage 3 - Code under validation (report, Figure 5)
 # GraphDB: SPARQL -> paste -> Run -> Visualize.
-# Arrows only (no literals); the other two cases are left out.
+# Arrows only (no literals); the other cases are left out.
 PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX prov:    <http://www.w3.org/ns/prov#>
@@ -22,6 +22,7 @@ WHERE {
   UNION
   { ?s a val:Verification . VALUES ?p { prov:used } ?s ?p ?o . }
   FILTER (isIRI(?o))
-  FILTER (!CONTAINS(STR(?s), "4004-1") && !CONTAINS(STR(?s), "4135-1")
-          && !CONTAINS(STR(?o), "4004-1") && !CONTAINS(STR(?o), "4135-1"))
+  # only case 4000-1: the nodes of the other cases are left out
+  FILTER ((!REGEX(STR(?s), "(case|sample)-[0-9]{4}-[0-9]|White2004_[0-9]{4}-[0-9]") || CONTAINS(STR(?s), "4000-1"))
+          && (!REGEX(STR(?o), "(case|sample)-[0-9]{4}-[0-9]|White2004_[0-9]{4}-[0-9]") || CONTAINS(STR(?o), "4000-1")))
 }
