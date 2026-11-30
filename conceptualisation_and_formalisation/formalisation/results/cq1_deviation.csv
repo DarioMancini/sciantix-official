@@ -1,0 +1,4 @@
+caseId,quantity,measured,computed,deviationPct
+test_White2004_4000-1,Intergranular gas swelling,0.970,1.009,4.020
+test_White2004_4004-1,Intergranular gas swelling,0.620,1.222,97.149
+test_White2004_4135-1,Intergranular gas swelling,0.420,1.772,321.935

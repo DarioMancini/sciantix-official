@@ -1,0 +1,13 @@
+parameter,caseId,deviationPct,outcome,peak,rangeMin,rangeMax,position
+Fission rate,test_White2004_4000-1,4.020,satisfactory,1.080e+19,1.080e+19,1.080e+19,
+Fission rate,test_White2004_4004-1,97.149,satisfactory,1.080e+19,1.080e+19,1.080e+19,
+Fission rate,test_White2004_4135-1,321.935,unsatisfactory,9.760e+18,1.080e+19,1.080e+19,
+Hydrostatic stress,test_White2004_4000-1,4.020,satisfactory,-14.800,-14.800,-14.380,0.000
+Hydrostatic stress,test_White2004_4004-1,97.149,satisfactory,-14.380,-14.800,-14.380,1.000
+Hydrostatic stress,test_White2004_4135-1,321.935,unsatisfactory,-9.950,-14.800,-14.380,11.548
+Temperature,test_White2004_4000-1,4.020,satisfactory,2048.000,2048.000,2080.000,0.000
+Temperature,test_White2004_4004-1,97.149,satisfactory,2080.000,2048.000,2080.000,1.000
+Temperature,test_White2004_4135-1,321.935,unsatisfactory,2055.000,2048.000,2080.000,0.219
+Time,test_White2004_4000-1,4.020,satisfactory,35607.124,35293.672,35607.124,1.000
+Time,test_White2004_4004-1,97.149,satisfactory,35293.672,35293.672,35607.124,0.000
+Time,test_White2004_4135-1,321.935,unsatisfactory,22612.749,35293.672,35607.124,-40.456

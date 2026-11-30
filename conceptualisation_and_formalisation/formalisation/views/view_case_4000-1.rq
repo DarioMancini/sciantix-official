@@ -1,0 +1,26 @@
+# View of the validation graph for case 4000-1 (GraphDB: SPARQL -> Run -> Visualize).
+# Returns the arrows between individuals (no literals) and the class of
+# each individual in the val: namespace, leaving out the other two cases.
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX val: <https://w3id.org/sciantix/validation#>
+
+CONSTRUCT { ?s ?p ?o }
+WHERE {
+  {
+    ?s ?p ?o .
+    FILTER (isIRI(?s) && isIRI(?o) && ?p != rdf:type)
+  }
+  UNION
+  {
+    ?s rdf:type ?o .
+    BIND (rdf:type AS ?p)
+    FILTER (STRSTARTS(STR(?o), STR(val:)))
+  }
+  FILTER (STRSTARTS(STR(?s), "https://w3id.org/sciantix/validation/data/")
+          || STRSTARTS(STR(?s), "https://w3id.org/nm-kos/sciantix/model#")
+          || STRSTARTS(STR(?s), "white-measurement:")
+          || STRSTARTS(STR(?s), "sciantix-variable:"))
+  FILTER (!CONTAINS(STR(?s), "4004-1") && !CONTAINS(STR(?s), "4135-1")
+          && !CONTAINS(STR(?o), "4004-1") && !CONTAINS(STR(?o), "4135-1"))
+  FILTER (!STRSTARTS(STR(?o), "https://github.com/"))
+}

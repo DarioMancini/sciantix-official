@@ -1,0 +1,110 @@
+@prefix d: <https://w3id.org/sciantix/validation/data/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ssn-system: <http://www.w3.org/ns/ssn/systems/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix val: <https://w3id.org/sciantix/validation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+d:white-2004-validation-domain ssn-system:inCondition d:white-2004-validation-domain-fission-rate,
+        d:white-2004-validation-domain-hydrostatic-stress,
+        d:white-2004-validation-domain-temperature,
+        d:white-2004-validation-domain-time .
+
+d:case-4000-1-comparison prov:generated d:case-4000-1-comparison-deviation .
+
+d:case-4000-1-comparison-criterion-factor-2-judgment a val:Judgment ;
+    ns1:correspondsToStep d:assessment-procedure ;
+    skos:prefLabel "judgment, case 4000-1, factor-2 band"@en ;
+    prov:generated d:case-4000-1-comparison-criterion-factor-2-outcome ;
+    prov:used d:case-4000-1-comparison-deviation,
+        d:criterion-factor-2 .
+
+d:case-4000-1-comparison-criterion-factor-2-outcome a val:Outcome ;
+    rdf:value "satisfactory" ;
+    skos:prefLabel "outcome, case 4000-1, factor-2 band"@en ;
+    prov:wasGeneratedBy d:case-4000-1-comparison-criterion-factor-2-judgment .
+
+d:case-4004-1-comparison prov:generated d:case-4004-1-comparison-deviation .
+
+d:case-4004-1-comparison-criterion-factor-2-judgment a val:Judgment ;
+    ns1:correspondsToStep d:assessment-procedure ;
+    skos:prefLabel "judgment, case 4004-1, factor-2 band"@en ;
+    prov:generated d:case-4004-1-comparison-criterion-factor-2-outcome ;
+    prov:used d:case-4004-1-comparison-deviation,
+        d:criterion-factor-2 .
+
+d:case-4004-1-comparison-criterion-factor-2-outcome a val:Outcome ;
+    rdf:value "satisfactory" ;
+    skos:prefLabel "outcome, case 4004-1, factor-2 band"@en ;
+    prov:wasGeneratedBy d:case-4004-1-comparison-criterion-factor-2-judgment .
+
+d:case-4135-1-comparison prov:generated d:case-4135-1-comparison-deviation .
+
+d:case-4135-1-comparison-criterion-factor-2-judgment a val:Judgment ;
+    ns1:correspondsToStep d:assessment-procedure ;
+    skos:prefLabel "judgment, case 4135-1, factor-2 band"@en ;
+    prov:generated d:case-4135-1-comparison-criterion-factor-2-outcome ;
+    prov:used d:case-4135-1-comparison-deviation,
+        d:criterion-factor-2 .
+
+d:case-4135-1-comparison-criterion-factor-2-outcome a val:Outcome ;
+    rdf:value "unsatisfactory" ;
+    skos:prefLabel "outcome, case 4135-1, factor-2 band"@en ;
+    prov:wasGeneratedBy d:case-4135-1-comparison-criterion-factor-2-judgment .
+
+d:white-2004-validation-domain-fission-rate a val:Range ;
+    dcterms:description "minimum and maximum, over the 2 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"@en ;
+    qudt:unit <https://w3id.org/nm-kos/unit#FissionPerM3PerSec> ;
+    skos:prefLabel "fission rate range, White 2004 validation domain"@en ;
+    schema:maxValue 1.08e+19 ;
+    schema:minValue 1.08e+19 ;
+    schema:propertyID <sciantix-variable:history_variable:fission-rate> .
+
+d:white-2004-validation-domain-hydrostatic-stress a val:Range ;
+    dcterms:description "minimum and maximum, over the 2 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"@en ;
+    qudt:unit unit:MegaPA ;
+    skos:prefLabel "hydrostatic stress range, White 2004 validation domain"@en ;
+    schema:maxValue -14.38 ;
+    schema:minValue -14.8 ;
+    schema:propertyID <sciantix-variable:history_variable:hydrostatic-stress> .
+
+d:white-2004-validation-domain-temperature a val:Range ;
+    dcterms:description "minimum and maximum, over the 2 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"@en ;
+    qudt:unit unit:K ;
+    skos:prefLabel "temperature range, White 2004 validation domain"@en ;
+    schema:maxValue 2080.0 ;
+    schema:minValue 2048.0 ;
+    schema:propertyID <sciantix-variable:history_variable:temperature> .
+
+d:white-2004-validation-domain-time a val:Range ;
+    dcterms:description "minimum and maximum, over the 2 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"@en ;
+    qudt:unit unit:HR ;
+    skos:prefLabel "time range, White 2004 validation domain"@en ;
+    schema:maxValue 35607.1241 ;
+    schema:minValue 35293.6716 ;
+    schema:propertyID <sciantix-variable:history_variable:time> .
+
+d:case-4000-1-comparison-deviation a val:Deviation ;
+    qudt:numericValue 4.0200 ;
+    qudt:unit unit:PERCENT ;
+    skos:prefLabel "deviation, case 4000-1"@en ;
+    prov:wasGeneratedBy d:case-4000-1-comparison .
+
+d:case-4004-1-comparison-deviation a val:Deviation ;
+    qudt:numericValue 97.14870967741935483870967742 ;
+    qudt:unit unit:PERCENT ;
+    skos:prefLabel "deviation, case 4004-1"@en ;
+    prov:wasGeneratedBy d:case-4004-1-comparison .
+
+d:case-4135-1-comparison-deviation a val:Deviation ;
+    qudt:numericValue 321.9347619047619047619047619 ;
+    qudt:unit unit:PERCENT ;
+    skos:prefLabel "deviation, case 4135-1"@en ;
+    prov:wasGeneratedBy d:case-4135-1-comparison .
+

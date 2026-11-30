@@ -1,0 +1,4 @@
+caseId,deviationPct,lowerPct,upperPct,outcome
+test_White2004_4000-1,4.020,-50.000,100.000,satisfactory
+test_White2004_4004-1,97.149,-50.000,100.000,satisfactory
+test_White2004_4135-1,321.935,-50.000,100.000,unsatisfactory
