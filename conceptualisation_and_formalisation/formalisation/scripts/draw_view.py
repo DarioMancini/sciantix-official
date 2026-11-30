@@ -5,24 +5,22 @@
 # Draws a view of the graph as an ordered diagram, left to right, instead
 # of the force layout of GraphDB. For each view (a CONSTRUCT query in
 # views/) it:
-#   1. loads TBox, ABox, case files and derived triples (as run_queries.py);
-#   2. runs the view;
+#   1. builds the graph of all the cases, rules included (as
+#      run_cq_all_cases.py);
+#   2. runs the view (the views keep only case 4000-1);
 #   3. writes a Graphviz file (.dot) and, if Graphviz is installed, the
 #      figure (.svg and .png) in results/figures/.
 # Each node shows its skos:prefLabel and its class; the colour groups the
 # classes by stage of the validation (legend in the figure). rdf:type
 # arrows are not drawn: the class is written in the node.
 import glob, os, shutil, subprocess, sys
-from rdflib import Graph, URIRef, RDF
+from rdflib import Graph, URIRef, BNode, Literal, RDF
 from rdflib.namespace import SKOS
+import pyoxigraph as ox
+from run_cq_all_cases import build_store
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
-
-FILES = ([P("ontology", "sciantix_validation_tbox.ttl"),
-          P("data", "sciantix_validation_abox.ttl")]
-         + sorted(glob.glob(P("data", "cases", "sciantix_validation_abox_*-*.ttl")))
-         + [P("data", "derived", "sciantix_validation_abox_derived.ttl")])
 
 PREFIXES = {
     "https://w3id.org/sciantix/validation#": "val:",
@@ -109,9 +107,23 @@ def label(g, n):
     return short(n)
 
 
-def draw(g, view):
+def to_rdflib(t):
+    """Oxigraph term -> rdflib term."""
+    if isinstance(t, ox.NamedNode):
+        return URIRef(t.value)
+    if isinstance(t, ox.BlankNode):
+        return BNode(t.value)
+    if t.language:
+        return Literal(t.value, lang=t.language)
+    return Literal(t.value, datatype=URIRef(t.datatype.value))
+
+
+def draw(g, store, view):
     name = os.path.splitext(os.path.basename(view))[0]
-    sub = g.query(open(view).read()).graph
+    # the view runs in Oxigraph (fast); labels and classes are read from g
+    sub = Graph()
+    for t in store.query(open(view).read()):
+        sub.add((to_rdflib(t.subject), to_rdflib(t.predicate), to_rdflib(t.object)))
     nodes, edges = set(), []
     for s, p, o in sub:
         if p == RDF.type or not isinstance(o, URIRef):
@@ -158,13 +170,11 @@ def draw(g, view):
 
 def main():
     views = sys.argv[1:] or sorted(glob.glob(P("views", "*.rq")))
+    store, _ = build_store()
     g = Graph()
-    for f in FILES:
-        if os.path.exists(f):
-            g.parse(f, format="turtle")
-    print(f"{len(g)} triples loaded")
+    g.parse(data=store.dump(format=ox.RdfFormat.N_TRIPLES, from_graph=ox.DefaultGraph()), format="nt")
     for v in views:
-        draw(g, v)
+        draw(g, store, v)
 
 
 if __name__ == "__main__":
