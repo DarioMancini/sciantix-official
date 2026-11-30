@@ -2,12 +2,11 @@
 # ASN Guide No. 28, Glossary, 'Validation range': the variation range of
 # the characteristic variables for which the SCT results are considered
 # satisfactory. So the ranges are computed only over the validation
-# cases whose outcome is 'satisfactory' (E. Cappellari, 24/11/2026).
+# cases whose outcome is 'satisfactory'.
 # For each satisfactory case and influential parameter, the
 # characteristic value is the peak of the input history: the value
 # farthest from zero (maximum temperature and fission rate, most negative
-# hydrostatic stress, duration for time). TO BE CONFIRMED with
-# E. Cappellari.
+# hydrostatic stress, duration for time).
 # One val:Range per influential parameter, linked to the domain with
 # ssn-system:inCondition.
 PREFIX rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#>

@@ -3,7 +3,7 @@
 #   - the Judgment, which uses D and the acceptance criterion
 #   - the Outcome, 'satisfactory' or 'unsatisfactory'   (CQ5)
 # Run on TBox + ABox; the result is added to the graph.
-# v0.6 (comments of E. Cappellari, 24/11/2026):
+# v0.6 (24/11/2026):
 #   - the comparison uses the measured and computed values (entities),
 #     results (sosa:hasResult) of the two observations of the same
 #     property on the same feature of interest;
